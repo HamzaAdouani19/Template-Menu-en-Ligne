@@ -1,0 +1,17 @@
+{
+  "name": "Atelier Café",
+  "short_name": "Atelier",
+  "description": "Digital menu and ordering for Atelier Café.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#FF8124",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/src/assets/images/restaurant_hero.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

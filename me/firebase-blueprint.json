@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Smart digital menu item with nutrition, allergens, loyalty cost, and station queue.",
+      "type": "object",
+      "properties": {
+        "nameFr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "descriptionFr": { "type": "string", "minLength": 0, "maxLength": 320 },
+        "descriptionEn": { "type": "string", "minLength": 0, "maxLength": 320 },
+        "category": { "type": "string", "enum": ["signatures", "bowls", "crepes", "breakfast", "coffee", "drinks", "desserts"] },
+        "priceTnd": { "type": "number" },
+        "imageKey": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "isSignature": { "type": "boolean" },
+        "isCustomizable": { "type": "boolean" },
+        "builderType": { "type": "string", "enum": ["none", "salad", "pasta"] },
+        "prepMinutes": { "type": "number" },
+        "available": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameFr", "nameEn", "descriptionFr", "descriptionEn", "category", "priceTnd", "imageKey", "isSignature", "isCustomizable", "builderType", "prepMinutes", "available", "sortOrder", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private customer order with 7-state KDS lifecycle and loyalty redemption.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "pattern": "^ORD-[A-Z0-9]{6}$" },
+        "ownerId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "serviceMode": { "type": "string", "enum": ["dine_in", "takeaway", "delivery"] },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "deliveryAddress": { "type": "string", "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "items": { "type": "array" },
+        "subtotalTnd": { "type": "number" },
+        "deliveryFeeTnd": { "type": "number" },
+        "totalTnd": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "new", "accepted", "preparing", "ready", "served", "paid", "completed", "cancelled"] },
+        "estimatedMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "ownerId", "customerName", "customerPhone", "serviceMode", "tableNumber", "deliveryAddress", "notes", "items", "subtotalTnd", "deliveryFeeTnd", "totalTnd", "status", "estimatedMinutes", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII public order tracking record.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "orderCode": { "type": "string", "pattern": "^ORD-[A-Z0-9]{6}$" },
+        "ownerId": { "type": "string" },
+        "serviceMode": { "type": "string", "enum": ["dine_in", "takeaway", "delivery"] },
+        "status": { "type": "string", "enum": ["pending", "new", "accepted", "preparing", "ready", "served", "paid", "completed", "cancelled"] },
+        "estimatedMinutes": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "totalTnd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "ownerId", "serviceMode", "status", "estimatedMinutes", "itemCount", "totalTnd", "createdAt", "updatedAt"]
+    },
+    "GroupSession": {
+      "title": "GroupSession",
+      "description": "Collaborative real-time table ordering session keyed by 6-char code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9]{6}$" },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["open", "submitted", "closed"] },
+        "items": { "type": "array" },
+        "totalTnd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "tableNumber", "hostId", "hostName", "status", "items", "totalTnd", "createdAt", "updatedAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Dine-in assistance alert (call waiter, bill, assistance, table cleaning).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "tableNumber": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "requestType": { "type": "string", "enum": ["waiter", "bill", "assistance", "cleaning"] },
+        "note": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["open", "acknowledged", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "tableNumber", "requestType", "note", "status", "createdAt", "updatedAt"]
+    },
+    "LoyaltyAccount": {
+      "title": "LoyaltyAccount",
+      "description": "Member loyalty points wallet and tier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "points": { "type": "number" },
+        "lifetimePoints": { "type": "number" },
+        "tier": { "type": "string", "enum": ["classic", "bronze", "silver", "gold", "elite"] },
+        "referralCode": { "type": "string", "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "points", "lifetimePoints", "tier", "referralCode", "updatedAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Configurable brand identity, theme preset, and module toggles.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "themePreset": { "type": "string", "enum": ["dark-premium", "premium-minimal", "organic-cafe", "brutalist"] },
+        "doublePointsActive": { "type": "boolean" },
+        "wifiName": { "type": "string", "maxLength": 60 },
+        "wifiPassword": { "type": "string", "maxLength": 60 },
+        "modules": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "themePreset", "doublePointsActive", "wifiName", "wifiPassword", "modules", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/menuItems/{itemId}": { "schema": { "$ref": "#/entities/MenuItem" }, "description": "Public menu catalog." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Private customer orders." },
+    "/orderTracking/{orderCode}": { "schema": { "$ref": "#/entities/OrderTracking" }, "description": "Public non-PII tracking projection." },
+    "/reservations/{reservationId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Private dining table reservations." },
+    "/groupSessions/{code}": { "schema": { "$ref": "#/entities/GroupSession" }, "description": "Collaborative group table sessions." },
+    "/serviceRequests/{reqId}": { "schema": { "$ref": "#/entities/ServiceRequest" }, "description": "Live waiter call and table assistance requests." },
+    "/loyaltyAccounts/{uid}": { "schema": { "$ref": "#/entities/LoyaltyAccount" }, "description": "Member loyalty points and tier." },
+    "/siteConfig/{configId}": { "schema": { "$ref": "#/entities/SiteConfig" }, "description": "Public brand/theme configuration." }
+  }
+}

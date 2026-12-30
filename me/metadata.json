@@ -1,0 +1,6 @@
+{
+  "name": "White-label Café & Restaurant",
+  "description": "Reusable digital menu and ordering template for cafés and restaurants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
